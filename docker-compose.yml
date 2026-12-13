@@ -1,0 +1,45 @@
+services:
+  web:
+    build: .
+    image: assignment3-web:latest
+    container_name: assignment3-web
+    ports:
+      - "8083:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: notes108
+      DB_USER: appuser
+      DB_PASSWORD: AppUser108
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: mysql:8.0
+    container_name: assignment3-db
+    ports:
+      - "3309:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: RootPass108
+      MYSQL_DATABASE: notes108
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: AppUser108
+    command:
+      - --innodb-buffer-pool-size=64M
+      - --performance-schema=OFF
+      - --max-connections=30
+    mem_limit: 300m
+    volumes:
+      - assignment3_dbdata:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pRootPass108"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  assignment3_dbdata:

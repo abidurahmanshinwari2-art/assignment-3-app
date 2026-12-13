@@ -1,0 +1,5 @@
+.git
+tests
+test-results
+README.md
+Jenkinsfile
