@@ -38,11 +38,10 @@ Job: ${env.JOB_NAME}
 Build: ${env.BUILD_URL}
 Pushed by: ${authorEmail}
 
-The address above is the author email of the commit that triggered this build.
+Selenium tests run in the Test stage. The full log is at ${env.BUILD_URL}console
 """,
                     to: authorEmail,
-                    from: 'abidurahmanshinwari2@gmail.com',
-                    attachLog: true
+                    from: 'abidurahmanshinwari2@gmail.com'
                 )
             }
         }
