@@ -47,6 +47,7 @@ services:
       retries: 20
       start_period: 10s
   tests:
+    image: assignment3-tests:latest
     build: ./tests
     environment:
       APP_URL: http://web:5000

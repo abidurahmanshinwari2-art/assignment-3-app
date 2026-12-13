@@ -13,7 +13,7 @@ pipeline {
         stage('Test') {
             steps {
                 sh 'docker compose -f docker-compose.test.yml down -v || true'
-                sh 'docker compose -f docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from tests'
+                sh 'docker compose -f docker-compose.test.yml up --abort-on-container-exit --exit-code-from tests'
             }
             post {
                 always {
@@ -23,7 +23,7 @@ pipeline {
         }
         stage('Build') {
             steps {
-                sh 'docker compose -f docker-compose.yml up -d --build'
+                sh 'docker compose -f docker-compose.yml up -d'
             }
         }
     }
